@@ -255,6 +255,16 @@
                 "name": "Alcohol use disorders"
             },
             {
+                "group": "other",
+                "id": "postmi",
+                "name": "Post-MI"
+            },
+            {
+                "group": "other",
+                "id": "hypertensiveheartdisease",
+                "name": "Hypertensive Heart Disease"
+            },
+            {
                 "group": "cancer",
                 "id": "breastcancer",
                 "name": "Breast Cancer"
