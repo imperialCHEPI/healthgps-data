@@ -120,4 +120,6 @@ Two disease-to-disease files are specific to this myocardial-infarction work, be
 
 Slovenia prevalence for the diseases in the Slovenia config is `D705.csv`. The three cancers also have `P705/`.
 
+Acute myocardial infarction is a one-year disease inside ischaemic heart disease. The two files the disease model multiplies are `diseases/myocardial/relative_risk/disease/myocardial_ischemicheartdisease.csv` and `myocardial_postmi.csv`. Health-GPS writes the history status when the acute year ends. The age-by-sex working table and the band check stay in the Slovenia example folder, not in this zip.
+
 **Author:** Mahima Ghosh
