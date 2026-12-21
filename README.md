@@ -21,7 +21,7 @@ Publishing a GitHub release runs `.github/workflows/release.yml`. That job zips 
 
 `source` is the release URL. `checksum` is the SHA-256 of that zip. Health-GPS downloads the zip, hashes it, and stops if the hash differs. A local directory path can omit `checksum`. A URL or a zip file cannot.
 
-Files committed on a branch are not in a run until a release is published and the config hash is updated to that zip. The Slovenia config still points at the `jacardiv1` asset until that release exists. Folders next to `data/`, such as local calculation folders, are outside the zip.
+Files committed on a branch are not in a run until a release is published and the config hash is updated to that zip. The Slovenia config uses release `jacardi-Sloveniav2`, asset `slovenia-datav2.zip`. Folders next to `data/`, such as local calculation folders, are outside the zip.
 
 ```mermaid
 flowchart TD

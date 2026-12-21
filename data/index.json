@@ -256,11 +256,6 @@
             },
             {
                 "group": "other",
-                "id": "postmi",
-                "name": "Post-MI"
-            },
-            {
-                "group": "other",
                 "id": "hypertensiveheartdisease",
                 "name": "Hypertensive Heart Disease"
             },
