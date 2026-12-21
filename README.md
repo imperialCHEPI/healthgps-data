@@ -21,7 +21,7 @@ Publishing a GitHub release runs `.github/workflows/release.yml`. That job zips 
 
 `source` is the release URL. `checksum` is the SHA-256 of that zip. Health-GPS downloads the zip, hashes it, and stops if the hash differs. A local directory path can omit `checksum`. A URL or a zip file cannot.
 
-Files committed on a branch are not in a run until a release is published and the config hash is updated to that zip. The Slovenia config still points at the `jacardiv1` asset until that release exists. Folders next to `data/`, such as local calculation folders, are outside the zip.
+Files committed on a branch are not in a run until a release is published and the config hash is updated to that zip. The Slovenia config uses release `jacardi-Sloveniav3`, asset `slovenia-datav3.zip`. Folders next to `data/`, such as local calculation folders, are outside the zip.
 
 ```mermaid
 flowchart TD
@@ -95,31 +95,31 @@ Ischaemic heart disease, myocardial infarction, and stroke each keep two BMI fil
 | File | Who uses it |
 | --- | --- |
 | `female_<disease>_bmi.csv` and `male_<disease>_bmi.csv` | Runs with no SBP. FINCH and India. The blood-pressure effect is still inside this table. |
-| `female_<disease>_bmi_nosbp.csv` and `male_<disease>_bmi_nosbp.csv` | Runs whose `modelling.risk_factors` lists SBP. The blood-pressure part has been removed. |
+| `female_<disease>_bmi_jacardi.csv` and `male_<disease>_bmi_jacardi.csv` | Ischaemic heart disease, myocardial infarction, and stroke when the run lists SBP. A missing file stops the run. |
 | `female_<disease>_sbp.csv` and `male_<disease>_sbp.csv` | The SBP relative risk, read beside BMI. |
 
 ```mermaid
 flowchart TD
   Sbp{Run lists SBP?}
   Old[Read the original bmi file]
-  Probe{bmi_nosbp file exists?}
-  Direct[Read the bmi_nosbp file]
+  Probe{bmi_jacardi required for this disease?}
+  Direct[Read the bmi_jacardi file]
+  Stop[Stop and name the missing file]
   Store[Use it as the BMI relative risk]
   Sbp -->|no| Old --> Store
   Sbp -->|yes| Probe
-  Probe -->|yes| Direct --> Store
-  Probe -->|no| Old
+  Probe -->|no| Old --> Store
+  Probe -->|yes| Direct
+  Direct -->|file present| Store
+  Direct -->|file missing| Stop
 ```
 
 Other diseases have one BMI file. Liver cancer is one of those, and its BMI file matches the general GBD table.
 
-Two disease-to-disease files are specific to this myocardial-infarction work, because IHME has no myocardial infarction series and the values use Slovenian data:
+The myocardial relative risk for people with ischaemic heart disease is one file:
 
 - `diseases/myocardial/relative_risk/disease/myocardial_ischemicheartdisease.csv`
-- `diseases/myocardial/relative_risk/disease/myocardial_postmi.csv`
 
-Slovenia prevalence for the diseases in the Slovenia config is `D705.csv`. The three cancers also have `P705/`.
-
-Acute myocardial infarction is a one-year disease inside ischaemic heart disease. The two files the disease model multiplies are `diseases/myocardial/relative_risk/disease/myocardial_ischemicheartdisease.csv` and `myocardial_postmi.csv`. Health-GPS writes the history status when the acute year ends. The age-by-sex working table and the band check stay in the Slovenia example folder, not in this zip.
+There is no `postmi` disease and no `myocardial_postmi.csv`. Myocardial `D705.csv` has prevalence 0. IHD `D705.csv` is the GBD start stock. Slovenia prevalence for the diseases in the Slovenia config is `D705.csv`. The three cancers also have `P705/`. `livercancer_alzheimer.csv` and `livercancer_osteoarthritiship.csv` include age 110. The age-by-sex working table and the band check stay in the Slovenia example folder, not in this zip.
 
 **Author:** Mahima Ghosh
